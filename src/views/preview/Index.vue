@@ -24,26 +24,16 @@
       </div>
       <!-- 如果当前 tab 不是 preview，那么 code 一定获取到了 -->
       <template v-else>
-        <Shiki v-if="activeTab === 'html'" :code="code.html" />
-        <Shiki v-else-if="activeTab === 'css'" :code="code.css" />
-        <Shiki v-else :code="code.js || ''" />
-        <UseClipboard
-          v-slot="{ copy, copied }"
-          :key="activeTab"
-          :source="
+        <Shiki
+          :active-tab="activeTab"
+          :code="
             activeTab === 'html'
               ? code.html
               : activeTab === 'css'
-                ? code.css
-                : code.js
+                ? code.css || ''
+                : code.js || ''
           "
-        >
-          <UButton
-            :icon="copied ? 'lucide:copy-check' : 'lucide:copy'"
-            class="absolute top-4 right-4 sm:top-6 sm:right-6"
-            @click="copy()"
-          />
-        </UseClipboard>
+        />
       </template>
     </div>
   </div>
@@ -51,7 +41,6 @@
 
 <script setup lang="ts">
 import type { TabsItem } from '@nuxt/ui'
-import { UseClipboard } from '@vueuse/components'
 import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -86,7 +75,7 @@ const rawItems = [
   }
 ]
 const activeTab = ref<(typeof rawItems)[number]['value']>('preview')
-const code = ref<{ html: string; css: string; js?: string }>({
+const code = ref<{ html: string; css?: string; js?: string }>({
   html: '',
   css: '',
   js: ''
@@ -100,10 +89,16 @@ const onClose = () => {
 onMounted(async () => {
   const response = await fetch(`/code/${detail.id}.json`)
   const data = await response.json()
+  const { js, css } = data
   code.value = data
-  items.value = data.js
-    ? rawItems
-    : rawItems.filter(item => item.value !== 'js')
+  items.value =
+    js && css
+      ? rawItems
+      : css
+        ? rawItems.filter(item => item.value !== 'js')
+        : js
+          ? rawItems.filter(item => item.value !== 'css')
+          : rawItems.filter(item => item.value !== 'js' && item.value !== 'css')
   loading.value = false
 })
 </script>

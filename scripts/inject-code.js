@@ -25,7 +25,10 @@ for (let i = 0, l = list.length; i < l; i++) {
   )
 
   res.html = html
-  res.css = css
+
+  if (css !== '<style scoped></style>') {
+    res.css = css
+  }
 
   if (js !== '<script lang="ts" setup></script>') {
     res.js = js

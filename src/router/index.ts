@@ -500,6 +500,46 @@ const router = createRouter({
           path: '93c29821-4737-4e98-9323-8e2592219bd3',
           component: () =>
             import('@/views/preview/93c29821-4737-4e98-9323-8e2592219bd3.vue')
+        },
+        {
+          path: '092cf232-700d-4cd7-a687-445b33397661',
+          component: () =>
+            import('@/views/preview/092cf232-700d-4cd7-a687-445b33397661.vue')
+        },
+        {
+          path: '1697c9d6-50db-4456-a96b-4392dfee0990',
+          component: () =>
+            import('@/views/preview/1697c9d6-50db-4456-a96b-4392dfee0990.vue')
+        },
+        {
+          path: 'cf20de76-64ae-40d7-b642-19807b58aee1',
+          component: () =>
+            import('@/views/preview/cf20de76-64ae-40d7-b642-19807b58aee1.vue')
+        },
+        {
+          path: '5dcee32e-778b-4caa-acb0-7a129f048db3',
+          component: () =>
+            import('@/views/preview/5dcee32e-778b-4caa-acb0-7a129f048db3.vue')
+        },
+        {
+          path: '137dc8ff-6b04-47f7-8a20-ba0c51735189',
+          component: () =>
+            import('@/views/preview/137dc8ff-6b04-47f7-8a20-ba0c51735189.vue')
+        },
+        {
+          path: '4513f1e2-783d-4175-a074-fda7fea369dd',
+          component: () =>
+            import('@/views/preview/4513f1e2-783d-4175-a074-fda7fea369dd.vue')
+        },
+        {
+          path: '8d2028f8-94e3-402c-a4f2-c85b2ba354c8',
+          component: () =>
+            import('@/views/preview/8d2028f8-94e3-402c-a4f2-c85b2ba354c8.vue')
+        },
+        {
+          path: 'f50ea3f9-4ab8-4aef-9e9c-c1c6ad221c84',
+          component: () =>
+            import('@/views/preview/f50ea3f9-4ab8-4aef-9e9c-c1c6ad221c84.vue')
         }
       ]
     },
